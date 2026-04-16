@@ -5,6 +5,25 @@ from setuptools import find_packages, setup
 
 package_name = "playground_gz_sim"
 
+
+def get_model_data_files() -> list[tuple[str, list]]:
+    """Get a list of all targets & sources needed for building custom gazebo models"""
+    data_files = []
+    share_dir = os.path.join("share", package_name)
+
+    # Walk models directory for all files
+    for root, _, files in os.walk("models"):
+        if not files:
+            continue
+
+        # Map source files to target share directory
+        sources = [os.path.join(root, file) for file in files]
+        target = os.path.join(share_dir, root)
+        data_files.append((target, sources))
+
+    return data_files
+
+
 setup(
     name=package_name,
     version="0.0.0",
@@ -16,7 +35,8 @@ setup(
         (os.path.join("share", package_name), glob("launch/*.launch.py")),
         (os.path.join("share", package_name), glob("config/*")),
         (os.path.join("share", package_name, "worlds"), glob("worlds/*")),
-    ],
+    ]
+    + get_model_data_files(),
     install_requires=["setuptools"],
     zip_safe=True,
     maintainer="Justin Rivera",
