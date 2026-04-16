@@ -73,6 +73,14 @@ def generate_launch_description():
         arguments=["--ros-args", "-p", f"config_file:={bridge_params}"],
     )
 
+    # Bridge images from webcam
+    ros_image_bridge = Node(
+        package="ros_gz_image",
+        executable="image_bridge",
+        arguments=["/front_webcam/image_raw"],
+        output="screen",
+    )
+
     return LaunchDescription(
         [
             rsp,
@@ -80,5 +88,6 @@ def generate_launch_description():
             gazebo,
             spawn_entity,
             ros_gz_bridge,
+            ros_image_bridge,
         ]
     )

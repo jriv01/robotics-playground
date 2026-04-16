@@ -14,4 +14,8 @@
     <xacro:property name="wheel_base" value=".35" />
     <xacro:property name="wheel_z_offset" value="0.05" />
 
+    <xacro:property name="webcam_x_offset" value="${chassis_length}" />
+    <xacro:property name="webcam_y_offset" value="0.0" />
+    <xacro:property name="webcam_z_offset" value="${chassis_height - 0.025}" />
+
 </robot>
