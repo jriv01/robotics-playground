@@ -35,7 +35,7 @@ def generate_launch_description():
         default_value=os.path.join(
             get_package_share_directory(package_name=package_name),
             "worlds",
-            "apriltag.world",
+            "arena.world",
         ),
         description="World to load",
     )
