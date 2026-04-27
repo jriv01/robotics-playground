@@ -77,10 +77,13 @@ def generate_launch_description():
     ros_image_bridge = Node(
         package="ros_gz_image",
         executable="image_bridge",
-        arguments=["/front_webcam/image_raw"],
+        arguments=[
+            "/front_webcam/image_raw",
+            "/front_rgbd_camera/image_raw/depth_image",
+            "/front_rgbd_camera/image_raw/image",
+        ],
         output="screen",
     )
-
     return LaunchDescription(
         [
             rsp,
