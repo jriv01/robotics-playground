@@ -12,9 +12,7 @@ class ApriltagDrawer(Node):
         super().__init__("synced_tag_visualizer")
         self.bridge = CvBridge()
 
-        self.image_sub = message_filters.Subscriber(
-            self, Image, "/front_webcam/image_raw"
-        )
+        self.image_sub = message_filters.Subscriber(self, Image, "/image_rect")
         self.tag_sub = message_filters.Subscriber(
             self, AprilTagDetectionArray, "/detections"
         )
@@ -25,9 +23,7 @@ class ApriltagDrawer(Node):
         )
         self.ts.registerCallback(self.synchronized_callback)
 
-        self.image_pub = self.create_publisher(
-            Image, "/front_webcam/image_with_tags", 10
-        )
+        self.image_pub = self.create_publisher(Image, "/image_rect_with_tags", 10)
 
     def synchronized_callback(self, image_msg, tag_msg):
         cv_image = self.bridge.imgmsg_to_cv2(image_msg, desired_encoding="bgr8")

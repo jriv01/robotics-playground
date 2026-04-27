@@ -20,7 +20,6 @@ def generate_launch_description():
         remappings=[
             ("image_rect", "/front_rgbd_camera/image_raw/image"),
             ("camera_info", "/front_rgbd_camera/image_raw/camera_info"),
-            ("detections", "/tag_detections"),  # This matches rtabmap's tag_topic arg
         ],
     )
 
@@ -28,12 +27,11 @@ def generate_launch_description():
         package="playground_perception",
         executable="apriltag_drawer",
         remappings=[
-            ("front_webcam/image_raw", "/front_rgbd_camera/image_raw/image"),
+            ("image_rect", "/front_rgbd_camera/image_raw/image"),
             (
-                "front_webcam/image_with_tags",
+                "image_rect_with_tags",
                 "/front_rgbd_camera/image_raw/image_with_tags",
             ),
-            ("detections", "/tag_detections"),  # This matches rtabmap's tag_topic arg
         ],
     )
 
