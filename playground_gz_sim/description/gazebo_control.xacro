@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-    <xacro:include filename="robot_properties.xacro"/>
+    <xacro:include filename="robot_properties.xacro" />
 
     <gazebo>
         <plugin name="gz::sim::systems::DiffDrive" filename="gz-sim-diff-drive-system">
@@ -17,14 +17,18 @@
             <topic>cmd_vel</topic>
         </plugin>
 
-        <plugin name="gz::sim::systems::OdometryPublisher" filename="gz-sim-odometry-publisher-system">
+        <plugin name="gz::sim::systems::OdometryPublisher"
+            filename="gz-sim-odometry-publisher-system">
+            <odom_topic>odom</odom_topic>
             <odom_frame>odom</odom_frame>
             <robot_base_frame>base_link</robot_base_frame>
             <tf_topic>tf</tf_topic>
             <dimensions>3</dimensions>
+            <gaussian_noise>0.1</gaussian_noise>
         </plugin>
 
-        <plugin name="gz::sim::systems::JointStatePublisher" filename="gz-sim-joint-state-publisher-system">
+        <plugin name="gz::sim::systems::JointStatePublisher"
+            filename="gz-sim-joint-state-publisher-system">
             <topic>joint_states</topic>
             <joint_name>front_left_wheel_joint</joint_name>
             <joint_name>front_right_wheel_joint</joint_name>
