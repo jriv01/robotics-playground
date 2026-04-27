@@ -6,7 +6,7 @@ from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument
 
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import LaunchConfiguration, PythonExpression
 
 from launch_ros.actions import Node
 
@@ -16,6 +16,25 @@ def generate_launch_description():
     os.environ["LIBGL_ALWAYS_SOFTWARE"] = "1"
 
     package_name = "playground_gz_sim"
+
+    # Launch Args
+    world = LaunchConfiguration("world")
+    world_arg = DeclareLaunchArgument(
+        "world",
+        default_value=os.path.join(
+            get_package_share_directory(package_name=package_name),
+            "worlds",
+            "arena.world",
+        ),
+        description="World to load",
+    )
+
+    headless = LaunchConfiguration("headless")
+    headless_arg = DeclareLaunchArgument(
+        "headless",
+        default_value="true",
+        description="Whether to load Gazebo GUI",
+    )
 
     rsp = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
@@ -29,17 +48,6 @@ def generate_launch_description():
         launch_arguments={"use_sim_time": "true"}.items(),
     )
 
-    world = LaunchConfiguration("world")
-    world_arg = DeclareLaunchArgument(
-        "world",
-        default_value=os.path.join(
-            get_package_share_directory(package_name=package_name),
-            "worlds",
-            "arena.world",
-        ),
-        description="World to load",
-    )
-
     gazebo = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             [
@@ -51,7 +59,11 @@ def generate_launch_description():
             ]
         ),
         launch_arguments={
-            "gz_args": [world, " -s -r -v4"],
+            "gz_args": [
+                world,
+                " -r -v4 ",
+                PythonExpression(["'-s' if '", headless, "'== 'true' else ''"]),
+            ],
             "on_exit_shutdown": "true",
         }.items(),
     )
@@ -84,8 +96,11 @@ def generate_launch_description():
     )
     return LaunchDescription(
         [
-            rsp,
+            # Args
             world_arg,
+            headless_arg,
+            # Nodes
+            rsp,
             gazebo,
             spawn_entity,
             ros_gz_bridge,
