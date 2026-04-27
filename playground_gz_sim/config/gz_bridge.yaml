@@ -33,9 +33,16 @@
   gz_type_name: "gz.msgs.Model"
   direction: GZ_TO_ROS
 
-# Camera Info Bridge
+# Webcam Camera Info Bridge
 - ros_topic_name: "/front_webcam/camera_info"
   gz_topic_name: "/front_webcam/camera_info"
   ros_type_name: "sensor_msgs/msg/CameraInfo"
   gz_type_name: "gz.msgs.CameraInfo"
+  direction: GZ_TO_ROS
+
+# PointClouds published by depth camera sensor
+- ros_topic_name: "front_depth_camera/points"
+  gz_topic_name: "front_depth_camera/image_raw/points"
+  ros_type_name: "sensor_msgs/msg/PointCloud2"
+  gz_type_name: "gz.msgs.PointCloudPacked"
   direction: GZ_TO_ROS
