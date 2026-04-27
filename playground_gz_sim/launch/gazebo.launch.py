@@ -51,7 +51,7 @@ def generate_launch_description():
             ]
         ),
         launch_arguments={
-            "gz_args": [world, " -r -v4"],
+            "gz_args": [world, " -s -r -v4"],
             "on_exit_shutdown": "true",
         }.items(),
     )
@@ -79,8 +79,6 @@ def generate_launch_description():
         executable="image_bridge",
         arguments=[
             "/front_webcam/image_raw",
-            "/front_rgbd_camera/image_raw/depth_image",
-            "/front_rgbd_camera/image_raw/image",
         ],
         output="screen",
     )
