@@ -8,6 +8,7 @@
   <license>TODO: License declaration</license>
 
   <depend>apriltag_msgs</depend>
+  <depend>apriltag_ros</depend>
   <depend>cv_bridge</depend>
   <depend>message_filters</depend>
   <depend>rclpy</depend>
