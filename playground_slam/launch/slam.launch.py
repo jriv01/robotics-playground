@@ -23,15 +23,13 @@ def generate_launch_description():
     # TODO: Experiment and figure out wth these actually do
     rtab_args = [
         "--delete_db_on_start",
-        "--RGBD/OptimizeMaxError",
-        "0.0",  # Be super lenient
         "--RGBD/LocalRadius",
         "100.0",  # Look for landmarks globally, not just nearby
         "--Landmark/Variance",
         "0.001",  # Tell RTAB-Map the tags are VERY accurate
         "--Rtabmap/DetectionRate",
-        "1",
-        "--Odom/SensorDataConfig2D",
+        "2",
+        "--Reg/Force3DoF",
         "true",
         "--Grid/RayTracing",
         "true",  # Clears "ghost" walls when seen again
@@ -64,6 +62,7 @@ def generate_launch_description():
                     "tag_topic": "/detections",
                     "rtabmap_viz": "true",
                     "frame_id": "base_link",
+                    "map_topic": "/map",
                     "args": " ".join(rtab_args),
                 }.items(),
             ),
