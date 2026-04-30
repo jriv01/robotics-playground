@@ -78,7 +78,7 @@
                     </clip>
                 </camera>
                 <always_on>1</always_on>
-                <update_rate>10</update_rate>
+                <update_rate>30</update_rate>
                 <visualize>true</visualize>
                 <topic>${name}/image_raw</topic>
                 <gz_frame_id>${name}_link_optical</gz_frame_id>

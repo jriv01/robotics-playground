@@ -82,7 +82,13 @@ def generate_launch_description():
     ros_gz_bridge = Node(
         package="ros_gz_bridge",
         executable="parameter_bridge",
-        arguments=["--ros-args", "-p", f"config_file:={bridge_params}"],
+        arguments=[
+            "--ros-args",
+            "-p",
+            f"config_file:={bridge_params}",
+            "-p",
+            f"use_sim_time:=true",
+        ],
     )
 
     # Bridge images from webcam

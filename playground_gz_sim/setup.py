@@ -49,6 +49,8 @@ setup(
         ],
     },
     entry_points={
-        "console_scripts": [],
+        "console_scripts": [
+            "pointcloud_corrector=playground_gz_sim.point_cloud_corrector:main"
+        ],
     },
 )
